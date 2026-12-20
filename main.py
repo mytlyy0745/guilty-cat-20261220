@@ -458,9 +458,9 @@ def draw(cv):
     cv.ellipse(982, 914, 24, 13, (176, 186, 196), rot=-0.5)
 
     # ---- caption ---------------------------------------------------------
-    cv.rounded_rect(262, 938, 500, 66, 33, INK)
-    cv.rounded_rect(268, 944, 488, 54, 27, (58, 30, 14))
-    draw_text(cv, "I WAS FRAMED.", 512, 971, 6.4, (255, 226, 160))
+    cv.rounded_rect(202, 924, 620, 80, 40, INK)
+    cv.rounded_rect(209, 931, 606, 66, 33, (58, 30, 14))
+    draw_text(cv, "I WAS FRAMED.", 512, 964, 7.4, (255, 226, 160))
 
 
 def main():
