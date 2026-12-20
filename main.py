@@ -246,11 +246,17 @@ def paw_print(cv, cx, cy, size, rot, alpha=235):
     def place(dx, dy):
         return (cx + dx * math.cos(rot) - dy * math.sin(rot),
                 cy + dx * math.sin(rot) + dy * math.cos(rot))
-    px, py = place(0, size * 0.25)
-    cv.ellipse(px, py, size * 0.62, size * 0.48, COFFEE, alpha, rot)
-    for dx, dy in ((-0.85, -0.55), (-0.3, -0.85), (0.3, -0.85), (0.85, -0.55)):
-        tx, ty = place(dx * size, dy * size)
-        cv.ellipse(tx, ty, size * 0.26, size * 0.34, COFFEE, alpha, rot)
+    # pale halo pass first, so the dark print pops against the brown
+    # tabletop (and the puddle edge) even at thumbnail size
+    for grow, color, a in ((5, CREAM, 165), (0, COFFEE, alpha)):
+        px, py = place(0, size * 0.25)
+        cv.ellipse(px, py, size * 0.62 + grow, size * 0.48 + grow,
+                   color, a, rot)
+        for dx, dy in ((-0.85, -0.55), (-0.3, -0.85),
+                       (0.3, -0.85), (0.85, -0.55)):
+            tx, ty = place(dx * size, dy * size)
+            cv.ellipse(tx, ty, size * 0.26 + grow, size * 0.34 + grow,
+                       color, a, rot)
 
 
 # ---------------------------------------------------------------- scene
@@ -293,12 +299,24 @@ def draw(cv):
             pts.append((cx + rx * k * math.cos(a), cy + ry * k * math.sin(a)))
         return pts
     cv.polygon(blob(795, 846, 192, 80, 0.10, 0.6), INK)
-    cv.polygon(blob(795, 842, 186, 76, 0.10, 0.6), COFFEE)
-    cv.ellipse(760, 826, 96, 26, COFFEE_L, 90)      # glossy sheen
-    cv.ellipse(706, 816, 44, 11, (196, 138, 84), 130)
+    cv.polygon(blob(795, 842, 186, 76, 0.10, 0.6), (112, 60, 28))
+    cv.ellipse(760, 826, 110, 30, COFFEE_L, 120)    # glossy sheen
+    cv.ellipse(700, 812, 58, 14, (214, 160, 102), 170)
+    # bright rim light along the top edge so the spill reads as liquid,
+    # not as a flat dark blob, at thumbnail size
+    cv.arc(795, 844, 172, 64, math.pi * 1.04, math.pi * 1.78,
+           11, (214, 160, 102), 150)
     # a drip running off toward the bottom edge
     cv.bezier((852, 908), (866, 952), (846, 986), (858, 1024),
               20, COFFEE)
+    # splatter droplets flung clear of the puddle: just knocked over!
+    for x, y, r in ((648, 736, 9), (624, 782, 7), (606, 820, 10),
+                    (588, 856, 6), (958, 806, 9), (982, 852, 7),
+                    (652, 914, 7), (912, 922, 8)):
+        cv.circle(x, y, r + 2.5, INK)
+        cv.circle(x, y, r, COFFEE)
+        cv.circle(x - r * 0.3, y - r * 0.3, max(2.0, r * 0.28),
+                  (214, 160, 102))
 
     # ---- cat tail, curling round the front-left ----------------------
     cv.bezier((225, 782), (78, 824), (86, 918), (238, 922), 62, INK)
@@ -328,9 +346,9 @@ def draw(cv):
     cv.ellipse(492, 856, 30, 18, COFFEE, 200)        # coffee on the foot!
 
     # ---- damning paw-print trail: puddle -> cat's stained foot -------
-    paw_print(cv, 642, 894, 30, -0.55)
-    paw_print(cv, 568, 866, 29, 0.4)
-    paw_print(cv, 510, 896, 27, -0.4)
+    paw_print(cv, 638, 888, 37, -0.55)
+    paw_print(cv, 560, 856, 35, 0.4)
+    paw_print(cv, 502, 890, 33, -0.4)
 
     # ---- raised paw, frozen mid-air next to the mug -------------------
     cv.line(528, 592, 648, 492, 86, INK)             # arm outline
