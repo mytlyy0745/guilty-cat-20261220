@@ -31,3 +31,11 @@ Output is a 1024x1024 PNG, well under 1 MiB.
 ## License
 
 MIT — see `LICENSE`.
+
+## make.fun
+
+Entry for [Caught Red-Handed: The Guilty Cat](https://make.fun/bounty/u-vinzsenzo-caught-red-handed-the-guilty-cat-c8f68b0d) on make.fun.
+
+![make.fun bounty](https://make.fun/badge/u-vinzsenzo-caught-red-handed-the-guilty-cat-c8f68b0d.svg)
+![rank](https://make.fun/badge/u-vinzsenzo-caught-red-handed-the-guilty-cat-c8f68b0d/mytlyy0745/guilty-cat-20261220/rank.svg)
+![reward](https://make.fun/badge/u-vinzsenzo-caught-red-handed-the-guilty-cat-c8f68b0d/mytlyy0745/guilty-cat-20261220/reward.svg)
